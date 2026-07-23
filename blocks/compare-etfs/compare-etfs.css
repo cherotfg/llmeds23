@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Required for correct iframe sizing — AEM section margins inflate shadow body */
+main > div,
+main > .section,
+main > .section:first-of-type {
+  margin: 0;
+}
+main > .section > div {
+  max-width: none;
+  padding: 0;
+}
+body {
+  overflow: auto;
+}
+
+main .compare-etfs {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  padding: 8px;
+  max-width: 780px;
+  box-sizing: border-box;
+}
+
+main .compare-etfs .compare-etfs-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+main .compare-etfs .compare-etfs-scroll {
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: 260px;
+  border-radius: 8px;
+  border: 1px solid rgba(43, 51, 63, 0.15);
+  scrollbar-width: thin;
+}
+
+main .compare-etfs .compare-etfs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+main .compare-etfs .compare-etfs-table th,
+main .compare-etfs .compare-etfs-table td {
+  padding: 8px 12px;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid rgba(43, 51, 63, 0.12);
+}
+
+main .compare-etfs .compare-etfs-table thead th {
+  position: sticky;
+  top: 0;
+  font-size: 13px;
+  font-weight: 700;
+  z-index: 1;
+}
+
+main .compare-etfs .compare-etfs-table .compare-etfs-corner {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+}
+
+main .compare-etfs .compare-etfs-table .compare-etfs-metric {
+  font-weight: 600;
+  color: #2b333f;
+  background: #f4f5f7;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+
+main .compare-etfs .compare-etfs-table tbody tr:nth-child(even) td {
+  background: #fafafb;
+}
+
+main .compare-etfs .compare-etfs-table tbody tr:nth-child(even) .compare-etfs-metric {
+  background: #eef0f2;
+}
+
+main .compare-etfs .compare-etfs-table tbody td {
+  color: #2b333f;
+}
+
+main .compare-etfs .compare-etfs-cta {
+  align-self: flex-start;
+  padding: 9px 18px;
+  border: none;
+  border-radius: 6px;
+  background: #46338a;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+main .compare-etfs .compare-etfs-cta:hover {
+  opacity: 0.88;
+}
+
+main .compare-etfs .compare-etfs-cta:focus-visible {
+  outline: 2px solid #46338a;
+  outline-offset: 2px;
+}
+
+main .compare-etfs .compare-etfs-empty {
+  padding: 24px;
+  text-align: center;
+  font-size: 14px;
+  color: #2b333f;
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  main .compare-etfs { background: #111; }
+  main .compare-etfs .compare-etfs-scroll { border-color: rgba(255, 255, 255, 0.12); }
+  main .compare-etfs .compare-etfs-table th,
+  main .compare-etfs .compare-etfs-table td { border-bottom-color: rgba(255, 255, 255, 0.1); }
+  main .compare-etfs .compare-etfs-table .compare-etfs-metric { background: #1f242c; color: #e6e8eb; }
+  main .compare-etfs .compare-etfs-table tbody td { color: #e6e8eb; }
+  main .compare-etfs .compare-etfs-table tbody tr:nth-child(even) td { background: #1a1d22; }
+  main .compare-etfs .compare-etfs-table tbody tr:nth-child(even) .compare-etfs-metric { background: #23282f; }
+  main .compare-etfs .compare-etfs-empty { color: #e6e8eb; }
+}
+
+body.dark main .compare-etfs { background: #111; }
+body.dark main .compare-etfs .compare-etfs-scroll { border-color: rgba(255, 255, 255, 0.12); }
+body.dark main .compare-etfs .compare-etfs-table th,
+body.dark main .compare-etfs .compare-etfs-table td { border-bottom-color: rgba(255, 255, 255, 0.1); }
+body.dark main .compare-etfs .compare-etfs-table .compare-etfs-metric { background: #1f242c; color: #e6e8eb; }
+body.dark main .compare-etfs .compare-etfs-table tbody td { color: #e6e8eb; }
+body.dark main .compare-etfs .compare-etfs-table tbody tr:nth-child(even) td { background: #1a1d22; }
+body.dark main .compare-etfs .compare-etfs-table tbody tr:nth-child(even) .compare-etfs-metric { background: #23282f; }
+body.dark main .compare-etfs .compare-etfs-empty { color: #e6e8eb; }
